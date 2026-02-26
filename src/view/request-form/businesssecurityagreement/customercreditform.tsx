@@ -1,0 +1,135 @@
+import React, { useEffect, useRef, useState } from "react";
+import BaseForm from "../../../component/ui/baseform.component";
+import InputText from "../../../component/ui/inputtext.component";
+import DatePicker from "../../../component/ui/datepicker.component";
+import { Dayjs } from "dayjs";
+import { ICreditProps } from "../../../model/request-form/insuranceregistration/insuranceregistration";
+import { IAssetItem } from "../../../model/request-form/insuranceregistration/assetitem.model";
+
+interface IErrorMessage {
+  DebtorName?: string;
+  guaranteeOfficer?: string;
+  loanContractDate?: string;
+  loanContractNumber?: string;
+  creditLimit?: number;
+  interestRate?: string;
+  checked?: undefined;
+}
+interface Props {
+  assetChecked?: IAssetItem;
+  value?: Partial<ICreditProps>;
+  mode?: string | undefined;
+  onChange?: (data: ICreditProps) => void;
+}
+export const Customercreditform: React.FC<Props> = ({
+  assetChecked,
+  onChange,
+  mode,
+  value,
+}) => {
+  const [formData, setFormData] = useState<Partial<ICreditProps>>({});
+
+  const [errorMessage, setErrorMessage] = useState<IErrorMessage>({});
+
+  const handleChange = (key: keyof ICreditProps, value: any) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
+    if (errorMessage[key]) {
+      setErrorMessage((prev) => ({ ...prev, [key]: undefined }));
+    }
+  };
+  const isSyncingFromParent = useRef(false);
+  useEffect(() => {
+    if (value) {
+      isSyncingFromParent.current = true;
+      setFormData(value);
+    }
+  }, [value]);
+
+  useEffect(() => {
+    if (isSyncingFromParent.current) {
+      isSyncingFromParent.current = false;
+      return;
+    }
+    onChange?.(formData as ICreditProps);
+  }, [formData]);
+  const hasDepositAccount = !!assetChecked?.assetItemDepositAccount?.length;
+  
+console.log("hasDepositAccount:", hasDepositAccount);
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 mx-3">
+      <BaseForm required label="เจ้าหนี้ตามหนังสือค้ำประกัน">
+        <div className="w-full">
+          <InputText
+            placeholder="เจ้าหนี้ตามหนังสือค้ำประกัน"
+            value={formData.guaranteeOfficer ?? undefined}
+            maxLength={51}
+            onChange={(e) => handleChange("guaranteeOfficer", e)}
+          />
+        </div>
+      </BaseForm>
+      <BaseForm required label="เลขบัญชีเงินกู้">
+        <div className="w-full">
+          <InputText
+            placeholder="เลขบัญชีเงินกู้"
+            value={formData.loanContractNumber ?? undefined}
+            maxLength={51}
+            onChange={(e) => handleChange("loanContractNumber", e)}
+            disabled
+          />
+        </div>
+      </BaseForm>
+
+      <BaseForm required label="วันที่เปิดบัญชีเงินกู้">
+        <div className="w-full">
+          <DatePicker
+            pickerType="date"
+            value={formData.loanContractDate}
+            onChange={(val: Dayjs | null) =>
+              handleChange(
+                "loanContractDate",
+                val ? val.format("YYYY-MM-DDTHH:mm:ssZ") : undefined
+              )
+            }
+            placeholder="วันที่เปิดบัญชีเงินกู้"
+            onClear={() => {
+              handleChange("loanContractDate", undefined);
+            }}
+          />
+        </div>
+      </BaseForm>
+      <BaseForm label="Credit Limit (บาท)">
+        <div className="w-full">
+          <InputText
+            placeholder="100,000.00"
+            value={formData.creditLimit?.toString() ?? undefined}
+            maxLength={51}
+            onChange={(e) => handleChange("creditLimit", e)}
+            disabled
+          />
+        </div>
+      </BaseForm>
+      <BaseForm label="จำนวนเงิน">
+        <div className="w-full">
+          <InputText
+            placeholder="หนึ่งแสนบาท"
+            value={formData.creditLimit?.toString() ?? undefined}
+            maxLength={51}
+            onChange={(e) => handleChange("creditLimit", e)}
+            disabled
+          />
+        </div>
+      </BaseForm>
+      <BaseForm required label="อัตราดอกเบี้ย">
+        <div className="w-full">
+          <InputText
+            placeholder="6.2955 %"
+            value={formData.interestRate ?? undefined}
+            maxLength={51}
+            onChange={(e) => handleChange("interestRate", e)}
+            disabled
+          />
+        </div>
+      </BaseForm>
+    </div>
+  );
+};

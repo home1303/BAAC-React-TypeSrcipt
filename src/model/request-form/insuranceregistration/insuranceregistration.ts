@@ -1,0 +1,139 @@
+import { IBaacBranchMaster } from "../../master/masterdata.model";
+import { IAssetItem, IAssetItemMachine } from "./assetitem.model";
+
+export interface IRegistrationGetEditResponse {
+  loanContractDate?: string;
+  loanContractNumber?: string;
+  requestFormId?: number;
+  createAt?: string;
+  dateOfIssue?: string;
+  branchId?: number;
+  assetItem?: IAssetItem;
+  collacteralOwnerInfos?: IPersonInfo[];
+  debtorInfo?: IPersonInfo;
+  statusId?:number;
+}
+
+export interface IRegistrationPayload {
+  request: IRequest;
+}
+
+export interface IRequest {
+  requestForm: IRequestForm;
+}
+
+export interface IRequestForm {
+  requestFormId: number;
+  branchId: number;
+  createDate: string;
+  loanContractDate: string;
+  loanContractNumber: string;
+
+  assetItem: IAssetItem;
+
+  collacteralOwnerInfo: IPersonInfo[];
+  debtorInfo: IPersonInfo;
+}
+
+export interface IPersonInfo {
+  debtorId?: number;
+  collateralOwnerInfoId?: number;
+  cifNumber?: string;
+  address?: IAddress;
+  individualInfo?: IIndividualInfo;
+  juristicInfo?: IJuristicInfo;
+  personType?: IPersonType;
+}
+
+export interface IAddress {
+  otherCreditorAddressId?: number;
+  addressId?: number;
+  addressNumber?: string;
+  alley?: string;
+  building?: string;
+  districtId?: number;
+  floor?: string;
+  moo?: string;
+  postalCode?: string;
+  provinceId?: number;
+  road?: string;
+  roomNumber?: string;
+  subDistrictId?: number;
+  village?: string;
+}
+
+export interface IIndividualInfo {
+  individualId?: number;
+  prefixThId?: number;
+  firstNameTh?: string;
+  lastNameTh?: string;
+  identificationDocumentId?: number;
+  identificationDocumentValue?: string;
+  group?: string;
+  nationalityId?: number;
+  phoneNumber?: string;
+  email?: string;
+}
+
+export interface IJuristicInfo {
+  juristicId?: number;
+  juristicNameTh?: string;
+  juristicNameEn?: string;
+  juristicType?: number;
+  juristicTypeOtherValue?: string;
+  registrationNumber?: string;
+  registeredCountryId?: number;
+  phoneNumber?: string;
+  email?: string;
+}
+
+export interface IPersonType {
+  personTypeId?: number;
+  dbdPersonTypeCode?: string;
+  personTypeTh?: string;
+  personTypeEn?: string;
+}
+
+export interface IMachineProps {
+  value?: IAssetItemMachine[];
+}
+
+export interface ICreditProps {
+  DebtorName?: string;
+  guaranteeOfficer?: string;
+  loanContractDate?: string;
+  loanContractNumber?: string;
+  creditLimit?: number;
+  interestRate?: string;
+  checked?: undefined;
+}
+
+export interface IAmountProps {
+  DebtorName?: string;
+}
+
+export interface IinsuranceProps {
+  assignedRM2: string;
+  assignedRM1: string;
+}
+
+export interface IRm1Props{
+  value?: string;
+  label?: string;
+}
+export interface IRm2Props{
+  value?: string;
+  label?: string;
+}
+
+export interface IRegistrationCreate {
+    baacBranchMasterClass: IBaacBranchMaster[],
+    rm2: IRm2Props[],
+    rm1: IRm1Props[],
+    provinces:[],
+    districts:[],
+    subDistricts:[],
+    countryClass:[],
+    assetGroupInfo:[],
+    juristic: [],
+}
